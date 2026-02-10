@@ -33,7 +33,7 @@ async def create_todo(
 async def read_todos(
     db: AsyncSession = Depends(deps.get_db),
     skip: int = 0,
-    limit: int = 100,
+    limit: int = 10,
     current_user: User = Depends(deps.get_current_user),
 ):
     """Retrieve todos."""

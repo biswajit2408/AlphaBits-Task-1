@@ -5,6 +5,7 @@ from pydantic import BaseModel, EmailStr
 class UserBase(BaseModel):
     email: EmailStr
     is_active: Optional[bool] = True
+    role: Optional[str] = "user"
 
 # Properties to receive via API on creation
 class UserCreate(UserBase):
@@ -13,6 +14,7 @@ class UserCreate(UserBase):
 # Properties to return via API
 class User(UserBase):
     id: int
+    role: str
     
     class Config:
         from_attributes = True
